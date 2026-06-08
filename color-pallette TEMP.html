@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduLearn Color Palette</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Inter,sans-serif;
+    background:#0B1020;
+    color:white;
+    padding:50px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+h1{
+    font-size:52px;
+    letter-spacing:8px;
+    margin-bottom:10px;
+    font-weight:300;
+}
+
+.subtitle{
+    color:#94A3B8;
+    margin-bottom:50px;
+}
+
+.section-title{
+    letter-spacing:6px;
+    color:#64748B;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.palette{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,.35);
+    margin-bottom:60px;
+}
+
+.card{
+    padding:40px;
+    min-height:220px;
+    display:flex;
+    flex-direction:column;
+    justify-content:end;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:scale(1.02);
+}
+
+.card h2{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.card p{
+    opacity:.9;
+}
+
+.primary{
+    background:#2563EB;
+}
+
+.red{
+    background:#EF4444;
+}
+
+.yellow{
+    background:#F59E0B;
+}
+
+.green{
+    background:#10B981;
+}
+
+.shade-row{
+    margin-bottom:50px;
+}
+
+.shade-label{
+    margin-bottom:15px;
+    color:#64748B;
+    letter-spacing:4px;
+    font-size:12px;
+}
+
+.shades{
+    display:flex;
+    overflow:hidden;
+    border-radius:18px;
+}
+
+.swatch{
+    height:95px;
+    flex:1;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.swatch:hover{
+    transform:translateY(-6px);
+}
+
+.toast{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:#111827;
+    color:white;
+    padding:15px 25px;
+    border-radius:12px;
+    opacity:0;
+    transition:.3s;
+}
+
+.toast.show{
+    opacity:1;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>03. COLOR PALETTE</h1>
+<p class="subtitle">
+Aplikasi Belajar Mahasiswa — Klik warna untuk copy HEX code
+</p>
+
+<div class="section-title">CORE COLORS</div>
+
+<div class="palette">
+
+<div class="card primary" onclick="copyHex('#2563EB')">
+    <h2>Primary Blue</h2>
+    <p>#2563EB</p>
+</div>
+
+<div class="card red" onclick="copyHex('#EF4444')">
+    <h3>Alert Red</h3>
+    <p>#EF4444</p>
+</div>
+
+<div class="card yellow" onclick="copyHex('#F59E0B')">
+    <h3>Insight Yellow</h3>
+    <p>#F59E0B</p>
+</div>
+
+<div class="card green" onclick="copyHex('#10B981')">
+    <h3>Success Green</h3>
+    <p>#10B981</p>
+</div>
+
+</div>
+
+<div class="shade-row">
+<div class="shade-label">PRIMARY BLUE SHADES</div>
+<div class="shades">
+
+<div class="swatch" style="background:#EFF6FF" onclick="copyHex('#EFF6FF')"></div>
+<div class="swatch" style="background:#DBEAFE" onclick="copyHex('#DBEAFE')"></div>
+<div class="swatch" style="background:#BFDBFE" onclick="copyHex('#BFDBFE')"></div>
+<div class="swatch" style="background:#93C5FD" onclick="copyHex('#93C5FD')"></div>
+<div class="swatch" style="background:#60A5FA" onclick="copyHex('#60A5FA')"></div>
+<div class="swatch" style="background:#2563EB" onclick="copyHex('#2563EB')"></div>
+<div class="swatch" style="background:#1D4ED8" onclick="copyHex('#1D4ED8')"></div>
+<div class="swatch" style="background:#1E40AF" onclick="copyHex('#1E40AF')"></div>
+<div class="swatch" style="background:#172554" onclick="copyHex('#172554')"></div>
+
+</div>
+</div>
+
+<div class="shade-row">
+<div class="shade-label">RED SHADES</div>
+<div class="shades">
+
+<div class="swatch" style="background:#FEF2F2" onclick="copyHex('#FEF2F2')"></div>
+<div class="swatch" style="background:#FECACA" onclick="copyHex('#FECACA')"></div>
+<div class="swatch" style="background:#FCA5A5" onclick="copyHex('#FCA5A5')"></div>
+<div class="swatch" style="background:#F87171" onclick="copyHex('#F87171')"></div>
+<div class="swatch" style="background:#EF4444" onclick="copyHex('#EF4444')"></div>
+<div class="swatch" style="background:#DC2626" onclick="copyHex('#DC2626')"></div>
+<div class="swatch" style="background:#B91C1C" onclick="copyHex('#B91C1C')"></div>
+<div class="swatch" style="background:#7F1D1D" onclick="copyHex('#7F1D1D')"></div>
+
+</div>
+</div>
+
+<div class="shade-row">
+<div class="shade-label">YELLOW SHADES</div>
+<div class="shades">
+
+<div class="swatch" style="background:#FFFBEB" onclick="copyHex('#FFFBEB')"></div>
+<div class="swatch" style="background:#FEF3C7" onclick="copyHex('#FEF3C7')"></div>
+<div class="swatch" style="background:#FDE68A" onclick="copyHex('#FDE68A')"></div>
+<div class="swatch" style="background:#FCD34D" onclick="copyHex('#FCD34D')"></div>
+<div class="swatch" style="background:#F59E0B" onclick="copyHex('#F59E0B')"></div>
+<div class="swatch" style="background:#D97706" onclick="copyHex('#D97706')"></div>
+<div class="swatch" style="background:#B45309" onclick="copyHex('#B45309')"></div>
+<div class="swatch" style="background:#78350F" onclick="copyHex('#78350F')"></div>
+
+</div>
+</div>
+
+<div class="shade-row">
+<div class="shade-label">GREEN SHADES</div>
+<div class="shades">
+
+<div class="swatch" style="background:#ECFDF5" onclick="copyHex('#ECFDF5')"></div>
+<div class="swatch" style="background:#D1FAE5" onclick="copyHex('#D1FAE5')"></div>
+<div class="swatch" style="background:#A7F3D0" onclick="copyHex('#A7F3D0')"></div>
+<div class="swatch" style="background:#6EE7B7" onclick="copyHex('#6EE7B7')"></div>
+<div class="swatch" style="background:#10B981" onclick="copyHex('#10B981')"></div>
+<div class="swatch" style="background:#059669" onclick="copyHex('#059669')"></div>
+<div class="swatch" style="background:#047857" onclick="copyHex('#047857')"></div>
+<div class="swatch" style="background:#064E3B" onclick="copyHex('#064E3B')"></div>
+
+</div>
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function copyHex(hex){
+
+navigator.clipboard.writeText(hex);
+
+const toast = document.getElementById("toast");
+
+toast.innerHTML = `Copied ${hex}`;
+toast.classList.add("show");
+
+setTimeout(()=>{
+    toast.classList.remove("show");
+},1500);
+
+}
+</script>
+
+</body>
+</html>

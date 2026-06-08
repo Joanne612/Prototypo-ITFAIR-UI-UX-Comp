@@ -1,0 +1,107 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 12px; }
+  .core-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2px; border-radius: 14px; overflow: hidden; margin-bottom: 32px; }
+  .core-swatch { padding: 20px 16px; cursor: pointer; transition: opacity 0.15s; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100px; position: relative; }
+  .core-swatch:hover { opacity: 0.88; }
+  .core-swatch.large { min-height: 200px; }
+  .swatch-name { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; margin-bottom: 3px; }
+  .swatch-hex { font-size: 13px; font-weight: 400; font-family: var(--font-mono); }
+  .shade-section { margin-bottom: 28px; }
+  .shade-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; border-radius: 10px; overflow: hidden; }
+  .shade { height: 64px; cursor: pointer; transition: transform 0.12s; position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; }
+  .shade:hover { transform: scaleY(1.05); transform-origin: bottom; z-index: 1; }
+  .shade span { font-size: 9px; font-family: var(--font-mono); opacity: 0; transition: opacity 0.15s; color: rgba(0,0,0,0.5); }
+  .shade:hover span { opacity: 1; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e293b; color: #f1f5f9; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-family: var(--font-mono); opacity: 0; transition: all 0.25s; pointer-events: none; z-index: 99; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .section-wrap { padding: 1.5rem 0 0; }
+</style>
+
+<div id="toast" class="toast"></div>
+
+<div class="section-wrap">
+  <p class="label">01. Color Palette — Edu Learn App</p>
+
+  <p class="label" style="margin-top:0; margin-bottom:10px;">core colors</p>
+  <div class="core-grid" id="coreGrid"></div>
+
+  <div class="shade-section">
+    <p class="label">primary — royal blue shades</p>
+    <div class="shade-row" id="blueRow"></div>
+  </div>
+  <div class="shade-section">
+    <p class="label">success — forest green shades</p>
+    <div class="shade-row" id="greenRow"></div>
+  </div>
+  <div class="shade-section">
+    <p class="label">alert — warm red shades</p>
+    <div class="shade-row" id="redRow"></div>
+  </div>
+  <div class="shade-section">
+    <p class="label">warning — golden amber shades</p>
+    <div class="shade-row" id="amberRow"></div>
+  </div>
+  <div class="shade-section">
+    <p class="label">neutral — slate shades</p>
+    <div class="shade-row" id="slateRow"></div>
+  </div>
+</div>
+
+<script>
+const copy = (hex) => {
+  navigator.clipboard.writeText(hex).catch(()=>{});
+  const t = document.getElementById('toast');
+  t.textContent = hex + ' copied!';
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>t.classList.remove('show'), 1800);
+};
+
+const cores = [
+  { name: 'Primary — Royal Blue', hex: '#1A73E8', text: '#fff', large: true },
+  { name: 'Success', hex: '#2E7D32', text: '#fff' },
+  { name: 'Alert / Danger', hex: '#D32F2F', text: '#fff' },
+  { name: 'Warning', hex: '#F59E0B', text: '#92400E' },
+  { name: 'Accent Sky', hex: '#38BDF8', text: '#0c4a6e' },
+  { name: 'Neutral Dark', hex: '#334155', text: '#fff' },
+  { name: 'Coral Pink', hex: '#FB7185', text: '#881337' },
+  { name: 'Soft White', hex: '#F8FAFC', text: '#334155' },
+];
+
+const cg = document.getElementById('coreGrid');
+cores.forEach((c, i) => {
+  const d = document.createElement('div');
+  d.className = 'core-swatch' + (i===0?' large':'');
+  d.style.background = c.hex;
+  d.innerHTML = `<span class="swatch-name" style="color:${c.text}">${c.name}</span><span class="swatch-hex" style="color:${c.text}">${c.hex}</span>`;
+  d.onclick = () => copy(c.hex);
+  cg.appendChild(d);
+});
+
+const blues = ['#EFF6FF','#DBEAFE','#BFDBFE','#93C5FD','#60A5FA','#3B82F6','#1A73E8','#1D4ED8','#1E3A8A','#172554'];
+const greens = ['#F0FDF4','#DCFCE7','#BBF7D0','#86EFAC','#4ADE80','#22C55E','#2E7D32','#15803D','#166534','#14532D'];
+const reds = ['#FFF1F2','#FFE4E6','#FECDD3','#FDA4AF','#FB7185','#F43F5E','#D32F2F','#BE123C','#9F1239','#881337'];
+const ambers = ['#FFFBEB','#FEF3C7','#FDE68A','#FCD34D','#FBBF24','#F59E0B','#D97706','#B45309','#92400E','#78350F'];
+const slates = ['#F8FAFC','#F1F5F9','#E2E8F0','#CBD5E1','#94A3B8','#64748B','#475569','#334155','#1E293B','#0F172A'];
+
+const renderShades = (id, shades) => {
+  const row = document.getElementById(id);
+  shades.forEach(hex => {
+    const d = document.createElement('div');
+    d.className = 'shade';
+    d.style.background = hex;
+    d.innerHTML = `<span>${hex}</span>`;
+    d.onclick = () => copy(hex);
+    row.appendChild(d);
+  });
+};
+
+renderShades('blueRow', blues);
+renderShades('greenRow', greens);
+renderShades('redRow', reds);
+renderShades('amberRow', ambers);
+renderShades('slateRow', slates);
+</script>
